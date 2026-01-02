@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Day 2026 - Professional Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a1a2e;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .page {
+            background: white;
+            width: 100%;
+            min-height: 1100px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            page-break-after: always;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Page 1 Styles */
+        .page-1 {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .decorative-corner {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .corner-tl {
+            top: -150px;
+            left: -150px;
+            border-radius: 50%;
+        }
+
+        .corner-br {
+            bottom: -150px;
+            right: -150px;
+            border-radius: 50%;
+        }
+
+        .invitation-header {
+            padding: 80px 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .invitation-label {
+            font-size: 0.9em;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .event-title {
+            font-size: 4.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .event-subtitle {
+            font-size: 1.5em;
+            color: #e0e0e0;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .golden-line {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ffd700, transparent);
+            margin: 30px auto;
+        }
+
+        .invitation-content {
+            padding: 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .invitation-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #e8e8e8;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .event-info-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            font-size: 1.8em;
+            margin-right: 20px;
+            min-width: 40px;
+            color: #ffd700;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #ffd700;
+            min-width: 120px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .info-value {
+            color: white;
+        }
+
+        .invitation-footer {
+            padding: 40px 60px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .organizer-section {
+            margin-top: 20px;
+        }
+
+        .organizer-label {
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .organizers-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        /* Page 2 Styles */
+        .page-2 {
+            background: white;
+        }
+
+        .page-2-header {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        .page-2-header h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .page-2-content {
+            padding: 50px 60px;
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #0f2027;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffd700;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .speaker-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .speaker-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ffd700;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .speaker-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0f2027;
+            margin-bottom: 8px;
+        }
+
+        .speaker-title {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .company {
+            color: #2c5364;
+            font-weight: 600;
+        }
+
+        .agenda-list {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .agenda-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: start;
+        }
+
+        .agenda-item:last-child {
+            border-bottom: none;
+        }
+
+        .agenda-bullet {
+            color: #ffd700;
+            font-size: 1.5em;
+            margin-right: 15px;
+            line-height: 1.4;
+        }
+
+        .agenda-text {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #2c5364 0%, #0f2027 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .highlight-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .highlight-text {
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .closing-section {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .closing-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            font-size: 1em;
+            color: #ffd700;
+            margin-top: 15px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .page {
+                box-shadow: none;
+                margin-bottom: 0;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .event-title {
+                font-size: 3em;
+            }
+
+            .speaker-grid,
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- PAGE 1: INVITATION -->
+        <div class="page page-1">
+            <div class="decorative-corner corner-tl"></div>
+            <div class="decorative-corner corner-br"></div>
+
+            <div class="invitation-header">
+                <div class="invitation-label">You Are Cordially Invited To</div>
+                <h1 class="event-title">AI DAY</h1>
+                <div class="event-subtitle">Shaping the Future with Artificial Intelligence</div>
+                <div class="golden-line"></div>
+            </div>
+
+            <div class="invitation-content">
+                <p class="invitation-text">
+                    Join us for an exclusive full-day event dedicated to exploring the transformative world of
+                    Artificial Intelligence.
+                    Engage with industry leaders, discover cutting-edge innovations, and develop the AI mindset
+                    essential for tomorrow's success.
+                </p>
+
+                <div class="event-info-box">
+                    <div class="info-row">
+                        <span class="info-icon">📅</span>
+                        <span class="info-label">Date:</span>
+                        <span class="info-value">Monday, January 5th, 2026</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">⏰</span>
+                        <span class="info-label">Time:</span>
+                        <span class="info-value">10:00 AM - 4:00 PM</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">📍</span>
+                        <span class="info-label">Venue:</span>
+                        <span class="info-value">Anurag University</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="invitation-footer">
+                <div class="organizer-section">
+                    <div class="organizer-label">Presented By</div>
+                    <div class="organizers-list">
+                        <span>🎓 Anurag University</span>
+                        <span>•</span>
+                        <span>🤖 Kodryx AI</span>
+                        <span>•</span>
+                        <span>💡 AI Anytime Community</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: DETAILS -->
+        <div class="page page-2">
+            <div class="page-2-header">
+                <h2>Event Details & Program</h2>
+            </div>
+
+            <div class="page-2-content">
+                <!-- Featured Speakers -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🎤</span>
+                        Distinguished Speakers
+                    </h3>
+                    <div class="speaker-grid">
+                        <div class="speaker-card">
+                            <div class="speaker-name">Daisuke Tanji</div>
+                            <div class="speaker-title">
+                                Chief Executive Officer<br>
+                                <span class="company">Indobox Inc</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Satish Chandra</div>
+                            <div class="speaker-title">
+                                Chief Executive Officer<br>
+                                <span class="company">Teapot Games</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Sonu Kumar</div>
+                            <div class="speaker-title">
+                                Founder & Chief Executive Officer<br>
+                                <span class="company">AI Anytime</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Raaj Meesa</div>
+                            <div class="speaker-title">
+                                CEO, Damanpreneur<br>
+                                <span class="company">Media Head, Kodryx AI</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Venkata Talatam</div>
+                            <div class="speaker-title">
+                                Chief Executive Officer<br>
+                                <span class="company">Kodryx AI</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Anudeep Peddi</div>
+                            <div class="speaker-title">
+                                Founder<br>
+                                <span class="company">Nivuna Labs</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Sanathan Selvan</div>
+                            <div class="speaker-title">
+                                Chief Executive Officer<br>
+                                <span class="company">Unity Circle</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Santosh Kumar Thota</div>
+                            <div class="speaker-title">
+                                Founder<br>
+                                <span class="company">Jatayuv AI</span>
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Kalyan Prasad</div>
+                            <div class="speaker-title">
+                                Lead Data Science and AI Manager
+                            </div>
+                        </div>
+                        <div class="speaker-card">
+                            <div class="speaker-name">Sesanka</div>
+                            <div class="speaker-title">
+                                Chief Executive Officer<br>
+                                <span class="company">Cybersophy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Closing -->
+                <div class="closing-section">
+                    <p class="closing-text">
+                        We look forward to your presence at this transformative event. Together, let's explore the
+                        limitless possibilities of Artificial Intelligence.
+                    </p>
+                    <div class="golden-line"></div>
+                    <p class="contact-info">
+                        Benefits & Incentives: Exciting rewards for top teams in Project Expo & Research Paper
+                        Presentation<br>
+                        YouTube Feature | Interview Opportunities | Internship Opportunities | Goodies & Swag
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
